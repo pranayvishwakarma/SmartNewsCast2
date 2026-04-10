@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-950 text-white font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,149,0,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(16,185,129,0.04) 0%, transparent 50%);
+    min-height: 100dvh;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-500 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-400; }
+
+  ::selection { background: rgba(255,149,0,0.3); color: white; }
+}
+
+@layer components {
+  /* Glass surfaces */
+  .glass {
+    background: rgba(17, 17, 32, 0.7);
+    backdrop-filter: blur(20px) saturate(1.2);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .glass-light {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-saffron {
+    background: rgba(255,149,0,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,149,0,0.2);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #ffb830 0%, #ff9500 50%, #ff6b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-emerald {
+    background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Typing dots */
+  .dot-flashing {
+    @apply w-1.5 h-1.5 rounded-full bg-saffron-400;
+    animation: dotFlash 1.2s infinite;
+  }
+  .dot-flashing:nth-child(2) { animation-delay: 0.2s; }
+  .dot-flashing:nth-child(3) { animation-delay: 0.4s; }
+
+  /* News card hover glow */
+  .news-card {
+    @apply glass-light rounded-2xl transition-all duration-300;
+  }
+  .news-card:hover {
+    border-color: rgba(255,149,0,0.3);
+    background: rgba(255,149,0,0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,149,0,0.1);
+  }
+
+  /* Category chip */
+  .cat-chip {
+    @apply px-4 py-2 rounded-xl text-sm font-medium font-display
+           transition-all duration-200 cursor-pointer select-none
+           border border-transparent;
+  }
+  .cat-chip:hover {
+    transform: translateY(-1px);
+  }
+  .cat-chip:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  /* Breaking badge */
+  .badge-breaking {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium
+           bg-ruby-500/15 text-ruby-400 border border-ruby-500/25;
+  }
+
+  /* Live indicator */
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-ruby-400;
+    animation: livePulse 1.5s ease infinite;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  /* Input focus ring */
+  .input-glow:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255,149,0,0.3), 0 0 20px rgba(255,149,0,0.1);
+    border-color: rgba(255,149,0,0.5);
+  }
+
+  /* Audio waveform bars */
+  .wave-bar {
+    @apply w-0.5 bg-saffron-400 rounded-full;
+    animation: waveAnim 0.8s ease-in-out infinite;
+  }
+  .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+}
+
+@keyframes dotFlash {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 4px rgba(239,68,68,0); }
+}
+
+@keyframes waveAnim {
+  0%, 100% { height: 6px; }
+  50% { height: 18px; }
+}
+
+/* Ticker tape */
+.ticker-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-content {
+  display: inline-block;
+  animation: ticker 40s linear infinite;
+}
+.ticker-content:hover {
+  animation-play-state: paused;
+}
